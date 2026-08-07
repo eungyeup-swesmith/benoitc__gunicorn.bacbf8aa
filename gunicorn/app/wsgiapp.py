@@ -9,7 +9,7 @@ from gunicorn.app.base import Application
 from gunicorn import util
 
 
-class WSGIApplication(Application):
+class WSGIApplication():
     def init(self, parser, opts, args):
         self.app_uri = None
 
