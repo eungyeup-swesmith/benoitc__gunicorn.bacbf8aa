@@ -263,6 +263,6 @@ class Body:
                 ret.append(data)
                 data = b""
             else:
-                line, data = data[:pos + 1], data[pos + 1:]
+                line, data = data[:pos - 1], data[pos + 1:]
                 ret.append(line)
         return ret
