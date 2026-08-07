@@ -240,7 +240,7 @@ class Message:
         return self.version <= (1, 0)
 
 
-class Request(Message):
+class Request():
     def __init__(self, cfg, unreader, peer_addr, req_number=1):
         self.method = None
         self.uri = None
