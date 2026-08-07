@@ -82,9 +82,9 @@ class Message:
             # nonsense. either a request is https from the beginning
             #  .. or we are just behind a proxy who does not remove conflicting trailers
             pass
-        elif ('*' in cfg.forwarded_allow_ips or
-              not isinstance(self.peer_addr, tuple)
-              or self.peer_addr[0] in cfg.forwarded_allow_ips):
+        elif (self.peer_addr[0] in cfg.forwarded_allow_ips
+              or '*' in cfg.forwarded_allow_ips or
+              not isinstance(self.peer_addr, tuple)):
             secure_scheme_headers = cfg.secure_scheme_headers
             forwarder_headers = cfg.forwarder_headers
 
@@ -96,7 +96,7 @@ class Message:
 
             # Parse initial header name: value pair.
             curr = lines.pop(0)
-            header_length = len(curr) + len("\r\n")
+            header_length = len("\r\n") + len(curr)
             if curr.find(":") <= 0:
                 raise InvalidHeader(curr)
             name, value = curr.split(":", 1)
