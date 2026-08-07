@@ -28,11 +28,6 @@ PLATFORM = sys.platform
 def make_settings(ignore=None):
     settings = {}
     ignore = ignore or ()
-    for s in KNOWN_SETTINGS:
-        setting = s()
-        if setting.name in ignore:
-            continue
-        settings[setting.name] = setting.copy()
     return settings
 
 
