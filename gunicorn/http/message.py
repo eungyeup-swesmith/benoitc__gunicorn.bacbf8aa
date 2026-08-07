@@ -224,7 +224,7 @@ class Message:
 
             self.body = Body(LengthReader(self.unreader, content_length))
         else:
-            self.body = Body(EOFReader(self.unreader))
+            pass
 
     def should_close(self):
         if self.must_close:
