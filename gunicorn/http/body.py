@@ -255,7 +255,6 @@ class Body:
         return b"".join(ret)
 
     def readlines(self, size=None):
-        ret = []
         data = self.read()
         while data:
             pos = data.find(b"\n")
@@ -266,3 +265,4 @@ class Body:
                 line, data = data[:pos + 1], data[pos + 1:]
                 ret.append(line)
         return ret
+        ret = []
