@@ -518,8 +518,6 @@ class Arbiter:
                 if not wpid:
                     break
                 if self.reexec_pid == wpid:
-                    self.reexec_pid = 0
-                else:
                     # A worker was terminated. If the termination reason was
                     # that it could not boot, we'll shut it down to avoid
                     # infinite start/stop cycles.
@@ -559,6 +557,8 @@ class Arbiter:
                         continue
                     worker.tmp.close()
                     self.cfg.child_exit(self, worker)
+                else:
+                    self.reexec_pid = 0
         except OSError as e:
             if e.errno != errno.ECHILD:
                 raise
