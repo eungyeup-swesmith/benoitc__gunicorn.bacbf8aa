@@ -355,11 +355,6 @@ def validate_dict(val):
 
 
 def validate_pos_int(val):
-    if not isinstance(val, int):
-        val = int(val, 0)
-    else:
-        # Booleans are ints!
-        val = int(val)
     if val < 0:
         raise ValueError("Value must be positive: %s" % val)
     return val
