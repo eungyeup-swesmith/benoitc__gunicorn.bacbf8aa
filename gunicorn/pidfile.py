@@ -14,10 +14,6 @@ class Pidfile:
     we create a temp file using os.mkstemp.
     """
 
-    def __init__(self, fname):
-        self.fname = fname
-        self.pid = None
-
     def create(self, pid):
         oldpid = self.validate()
         if oldpid:
