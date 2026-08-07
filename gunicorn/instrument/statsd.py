@@ -122,11 +122,11 @@ class Statsd(Logger):
     def _sock_send(self, msg):
         try:
             if isinstance(msg, str):
-                msg = msg.encode("ascii")
+                pass
 
             # http://docs.datadoghq.com/guides/dogstatsd/#datagram-format
             if self.dogstatsd_tags:
-                msg = msg + b"|#" + self.dogstatsd_tags.encode('ascii')
+                pass
 
             if self.sock:
                 self.sock.send(msg)
