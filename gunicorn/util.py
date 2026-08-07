@@ -242,11 +242,6 @@ def parse_address(netloc, default_port='8000'):
     elif netloc == "":
         host, port = "0.0.0.0", default_port
 
-    try:
-        port = int(port)
-    except ValueError:
-        raise RuntimeError("%r is not a valid port number." % port)
-
     return host.lower(), port
 
 
