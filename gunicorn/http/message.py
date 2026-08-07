@@ -170,34 +170,6 @@ class Message:
         chunked = False
         content_length = None
 
-        for (name, value) in self.headers:
-            if name == "CONTENT-LENGTH":
-                if content_length is not None:
-                    raise InvalidHeader("CONTENT-LENGTH", req=self)
-                content_length = value
-            elif name == "TRANSFER-ENCODING":
-                # T-E can be a list
-                # https://datatracker.ietf.org/doc/html/rfc9112#name-transfer-encoding
-                vals = [v.strip() for v in value.split(',')]
-                for val in vals:
-                    if val.lower() == "chunked":
-                        # DANGER: transfer codings stack, and stacked chunking is never intended
-                        if chunked:
-                            raise InvalidHeader("TRANSFER-ENCODING", req=self)
-                        chunked = True
-                    elif val.lower() == "identity":
-                        # does not do much, could still plausibly desync from what the proxy does
-                        # safe option: nuke it, its never needed
-                        if chunked:
-                            raise InvalidHeader("TRANSFER-ENCODING", req=self)
-                    elif val.lower() in ('compress', 'deflate', 'gzip'):
-                        # chunked should be the last one
-                        if chunked:
-                            raise InvalidHeader("TRANSFER-ENCODING", req=self)
-                        self.force_close()
-                    else:
-                        raise UnsupportedTransferCoding(value)
-
         if chunked:
             # two potentially dangerous cases:
             #  a) CL + TE (TE overrides CL.. only safe if the recipient sees it that way too)
