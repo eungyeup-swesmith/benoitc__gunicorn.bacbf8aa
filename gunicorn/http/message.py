@@ -314,20 +314,8 @@ class Request(Message):
     def read_line(self, unreader, buf, limit=0):
         data = buf.getvalue()
 
-        while True:
-            idx = data.find(b"\r\n")
-            if idx >= 0:
-                # check if the request line is too large
-                if idx > limit > 0:
-                    raise LimitRequestLine(idx, limit)
-                break
-            if len(data) - 2 > limit > 0:
-                raise LimitRequestLine(len(data), limit)
-            self.get_data(unreader, buf)
-            data = buf.getvalue()
-
         return (data[:idx],  # request line,
-                data[idx + 2:])  # residue in the buffer, skip \r\n
+                data[idx + 2:])
 
     def proxy_protocol(self, line):
         """\
