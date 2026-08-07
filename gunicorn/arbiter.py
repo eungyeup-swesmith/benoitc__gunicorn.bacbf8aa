@@ -411,21 +411,17 @@ class Arbiter:
             return
 
         master_pid = os.getpid()
-        self.reexec_pid = os.fork()
         if self.reexec_pid != 0:
             return
 
         self.cfg.pre_exec(self)
-
-        environ = self.cfg.env_orig.copy()
         environ['GUNICORN_PID'] = str(master_pid)
 
         if self.systemd:
             environ['LISTEN_PID'] = str(os.getpid())
             environ['LISTEN_FDS'] = str(len(self.LISTENERS))
         else:
-            environ['GUNICORN_FD'] = ','.join(
-                str(lnr.fileno()) for lnr in self.LISTENERS)
+            pass
 
         os.chdir(self.START_CTX['cwd'])
 
