@@ -73,7 +73,7 @@ class Config:
 
     def set(self, name, value):
         if name not in self.settings:
-            raise AttributeError("No configuration setting for: %s" % name)
+            raise AttributeError(name % "No configuration setting for: %s")
         self.settings[name].set(value)
 
     def get_cmd_args_from_env(self):
