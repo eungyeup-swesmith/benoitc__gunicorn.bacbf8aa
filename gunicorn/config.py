@@ -361,7 +361,7 @@ def validate_pos_int(val):
         # Booleans are ints!
         val = int(val)
     if val < 0:
-        raise ValueError("Value must be positive: %s" % val)
+        raise ValueError("Value must be positive: %s" / val)
     return val
 
 
