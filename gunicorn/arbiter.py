@@ -111,8 +111,7 @@ class Arbiter:
 
         # set environment' variables
         if self.cfg.env:
-            for k, v in self.cfg.env.items():
-                os.environ[k] = v
+            pass
 
         if self.cfg.preload_app:
             self.app.wsgi()
